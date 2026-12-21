@@ -1,0 +1,35 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+# The installer logic is tested in spotify-lyrics-color, which has the simulated install
+# and uninstall cycle. Here: the shared files are the family's version, and they parse.
+jobs:
+  checks:
+    name: Shared scripts and syntax
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Shared scripts are the family's version
+        run: node tests/shared-scripts.test.mjs
+      - name: Shell and JavaScript syntax
+        run: |
+          bash -n scripts/install.sh
+          bash -n scripts/uninstall.sh
+          node --check tools/sync-family.mjs
+          node --check tests/live/live.test.mjs
+      - name: PowerShell syntax
+        shell: pwsh
+        run: |
+          $failed = $false
+          foreach ($file in 'scripts/install.ps1', 'scripts/uninstall.ps1', 'scripts/repair.ps1', 'tests/live/run-live.ps1') {
+            $errors = $null
+            [void][System.Management.Automation.Language.Parser]::ParseFile((Resolve-Path $file), [ref]$null, [ref]$errors)
+            if ($errors.Count -gt 0) { $errors | ForEach-Object { Write-Host "$file : $($_.Message)" }; $failed = $true }
+          }
+          if ($failed) { exit 1 }
