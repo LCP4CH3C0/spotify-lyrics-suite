@@ -19,7 +19,7 @@ All three are [Spicetify](https://spicetify.app) extensions. They live side by s
 3. Unblock it: right-click the file > **Properties** > tick **Unblock** at the bottom of the General tab > **OK**.
 4. Double-click `install-spotify-lyrics-suite.cmd`.
 
-Spotify restarts with three new buttons in the bottom bar: a droplet (Lyrics Color), a translate sign (Lyrics Study) and bars (Audio Visualizer).
+Spotify restarts with three new buttons in the bottom bar: a droplet (Lyrics Color), two letters (Lyrics Study) and three bars (Audio Visualizer).
 
 **Why step 3?** Windows marks every file downloaded from the internet and does not run a marked script; with Smart App Control on, a double-click only says the file was blocked. "Unblock" removes the mark from this one file and changes nothing else. The file is about ten lines long, so you can read it in Notepad first: it fetches the rest of the installer from this repository.
 
