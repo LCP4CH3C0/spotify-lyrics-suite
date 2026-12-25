@@ -38,7 +38,7 @@ The same installer ships in all four repositories; only the extensions it instal
 1. installs Spicetify if you do not have it (the official installer, without the optional Marketplace);
 2. downloads each extension from its own repository and enables it;
 3. patches Spotify, which restarts once;
-4. on the spotify.com version, registers one scheduled task, "Spotify lyrics extensions - repair after Spotify update", which puts the extensions back after a Spotify update, at the next logon;
+4. on the spotify.com version, registers one scheduled task, "Spotify lyrics extensions - repair after Spotify update", which puts the extensions back after a Spotify update, at the next logon, and logs whether they are back in `spotify-lyrics-repair.log`, next to the Spicetify config;
 5. on the Microsoft Store version, creates the shortcut "Spotify (Spicetify)": open Spotify through it.
 
 It never asks for administrator rights. [SECURITY.md](SECURITY.md) lists every file and setting it changes, and what each extension sends over the network.
@@ -47,7 +47,7 @@ It never asks for administrator rights. [SECURITY.md](SECURITY.md) lists every f
 
 Each extension has its own entry in the Start menu: **"Uninstall Lyrics Color"**, **"Uninstall Lyrics Study"**, **"Uninstall Audio Visualizer"**. Removing one leaves the others working. With the last one, the repair task goes too, and so does Spicetify if this installer was the one that installed it (unless a theme or another extension still uses it).
 
-To remove all three at once: double-click `uninstall-spotify-lyrics-suite.cmd` from this repository.
+To remove all three at once, choose **"Uninstall all Spotify lyrics extensions"** in the Start menu. On macOS and Linux, run `spotify-lyrics-uninstall-all.sh` from the Spicetify config folder.
 
 ## macOS and Linux
 
@@ -82,6 +82,6 @@ Três extensões de código aberto para a tela de letras do Spotify no computado
 
 **Instalar no Windows:** instale o Spotify e entre na conta uma vez. Baixe o [`install-spotify-lyrics-suite.cmd`](https://github.com/LCP4CH3C0/spotify-lyrics-suite/releases/latest/download/install-spotify-lyrics-suite.cmd), clique com o botão direito > **Propriedades** > marque **Desbloquear** > **OK**, e dê dois cliques nele. O Spotify reinicia com três botões novos na barra de baixo.
 
-**Desinstalar:** cada extensão tem sua entrada no menu Iniciar ("Uninstall Lyrics Color", "Uninstall Lyrics Study", "Uninstall Audio Visualizer"). Tirar uma não mexe nas outras.
+**Desinstalar:** cada extensão tem sua entrada no menu Iniciar ("Uninstall Lyrics Color", "Uninstall Lyrics Study", "Uninstall Audio Visualizer"). Tirar uma não mexe nas outras. Para tirar todas de uma vez, use "Uninstall all Spotify lyrics extensions".
 
 O instalador nunca pede permissão de administrador. Depois de uma atualização do Spotify, uma tarefa agendada põe as extensões de volta no próximo login. O [SECURITY.md](SECURITY.md) lista tudo o que ele muda.

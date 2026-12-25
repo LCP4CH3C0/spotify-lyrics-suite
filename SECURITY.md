@@ -15,8 +15,8 @@ The full list, step by step, is in the [SECURITY.md of Lyrics Color](https://git
 
 - the three extension files in the Spicetify `Extensions` folder, downloaded from their repositories on `raw.githubusercontent.com`, and their names in `config-xpui.ini`;
 - Spotify's interface files, patched by Spicetify, with a backup;
-- next to the Spicetify config: one copy of the uninstaller (`spotify-lyrics-uninstall.ps1` or `.sh`), one small uninstall script per extension (`lyrics-color-uninstall.cmd`, `lyrics-study-uninstall.cmd`, `audio-visualizer-uninstall.cmd`, or `.sh`), and a one-line marker when the installer was the one that installed Spicetify;
-- Windows: one "Uninstall <name>" entry per extension in the Start menu;
+- next to the Spicetify config: one copy of the uninstaller (`spotify-lyrics-uninstall.ps1` or `.sh`), one small uninstall script per extension (`lyrics-color-uninstall.cmd`, `lyrics-study-uninstall.cmd`, `audio-visualizer-uninstall.cmd`, or `.sh`), one that removes them all (`spotify-lyrics-uninstall-all.cmd` or `.sh`), and a one-line marker when the installer was the one that installed Spicetify;
+- Windows: one "Uninstall <name>" entry per extension in the Start menu, and "Uninstall all Spotify lyrics extensions";
 - Windows, spotify.com version: one scheduled task, "Spotify lyrics extensions - repair after Spotify update", running `spotify-lyrics-repair.ps1` at logon, as you, without administrator rights;
 - Windows, Microsoft Store version: the shortcut "Spotify (Spicetify)" on the desktop and in the Start menu.
 
