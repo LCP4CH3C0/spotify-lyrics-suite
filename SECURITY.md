@@ -4,6 +4,7 @@ This repository holds no extension code of its own: it installs the three extens
 
 | File | What it is |
 |---|---|
+| `SpotifyLyricsExtensions.exe` | The Windows app, built from `app/`. Does what the scripts below do, without PowerShell. Not signed yet |
 | `install-spotify-lyrics-suite.cmd` | About ten lines. Runs `scripts/install.ps1` from the folder it is in or, alone, from this repository on `raw.githubusercontent.com` |
 | `scripts/install.ps1`, `scripts/install.sh` | The installer, the same file as in [Lyrics Color](https://github.com/LCP4CH3C0/spotify-lyrics-color) except for the product block at the top |
 | `scripts/uninstall.ps1`, `scripts/uninstall.sh` | The uninstaller, same |
@@ -20,7 +21,20 @@ The full list, step by step, is in the [SECURITY.md of Lyrics Color](https://git
 - Windows, spotify.com version: one scheduled task, "Spotify lyrics extensions - repair after Spotify update", running `spotify-lyrics-repair.ps1` at logon, as you, without administrator rights;
 - Windows, Microsoft Store version: the shortcut "Spotify (Spicetify)" on the desktop and in the Start menu.
 
-It never asks for administrator rights, never uses `sudo`, and does not touch the registry, startup programs or system settings.
+The scripts never ask for administrator rights, never use `sudo`, and do not touch the registry, startup programs or system settings.
+
+## What the app changes
+
+The same extension files, Spicetify config, Spotify files, scheduled task and Microsoft Store shortcut as above. Instead of the uninstall scripts and their Start menu entries, which it removes when it finds them:
+
+- a copy of itself in `%LOCALAPPDATA%\Programs\Spotify Lyrics Extensions`. The scheduled task runs it with `--repair`, at logon, as you;
+- the Start menu entry "Spotify Lyrics Extensions" and, with Lyrics Color, "Uninstall Lyrics Color", which opens the app;
+- its entry in Settings > Apps: the registry key `HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Uninstall\SpotifyLyricsExtensions`;
+- when Spicetify is missing, Spicetify from its official GitHub release, checked against the SHA-256 GitHub publishes for it, and its folder in your PATH.
+
+Only when you have the Microsoft Store version of Spotify and choose **Switch**: it downloads Spotify's own installer from `download.scdn.co`, checks that Spotify AB signed it, removes the Microsoft Store one (`Remove-AppxPackage`), and installs the new one for your user. You have to log in again and download offline songs again. Uninstalling the app does not bring the Microsoft Store version back.
+
+Apart from that, it connects only to GitHub, to download the extensions and Spicetify, and only when you install or update. It never asks for administrator rights. "Uninstall everything" removes all of the above. A program cannot delete itself while it runs, so when you uninstall from the app, its file is moved to your temporary folder as `spotify-lyrics-removed-*.exe`, where you or Windows can delete it.
 
 ## What each extension sends over the network
 

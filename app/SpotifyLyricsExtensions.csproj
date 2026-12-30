@@ -1,0 +1,39 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- One small .exe for .NET Framework 4.8, which is part of Windows 10 (1903 and later)
+       and Windows 11: nothing else to install, nothing to unpack.
+         dotnet build app -c Release     ->  app/bin/Release/SpotifyLyricsExtensions.exe -->
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net48</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <LangVersion>latest</LangVersion>
+    <AssemblyName>SpotifyLyricsExtensions</AssemblyName>
+    <RootNamespace>SpotifyLyrics</RootNamespace>
+    <Version>0.3.0</Version>
+    <Product>Spotify Lyrics Extensions</Product>
+    <AssemblyTitle>Spotify Lyrics Extensions</AssemblyTitle>
+    <Description>Installs, repairs and removes Lyrics Color, Lyrics Study and Audio Visualizer</Description>
+    <Company>LCP4CH3C0</Company>
+    <Copyright>MIT License</Copyright>
+    <NeutralLanguage>en</NeutralLanguage>
+    <ApplicationIcon>app.ico</ApplicationIcon>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <Prefer32Bit>false</Prefer32Bit>
+    <DebugType>none</DebugType>
+    <Deterministic>true</Deterministic>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <GenerateSupportedRuntime>false</GenerateSupportedRuntime>
+    <AutoGenerateBindingRedirects>false</AutoGenerateBindingRedirects>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies" Version="1.0.3" PrivateAssets="all" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.IO.Compression" />
+    <Reference Include="System.Web" />
+    <Reference Include="System.Web.Extensions" />
+    <Resource Include="app.ico" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- See EngineTests.cs. -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net48</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <GenerateSupportedRuntime>false</GenerateSupportedRuntime>
+    <Version>9.8.7</Version>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="EngineTests.cs;TestHost.cs" />
+    <Compile Include="../../app/src/*.cs" Exclude="../../app/src/Program.cs;../../app/src/MainWindow.xaml.cs" />
+    <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies" Version="1.0.3" PrivateAssets="all" />
+    <ProjectReference Include="FakeSpicetify/FakeSpicetify.csproj" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.IO.Compression" />
+    <Reference Include="System.Web.Extensions" />
+  </ItemGroup>
+</Project>

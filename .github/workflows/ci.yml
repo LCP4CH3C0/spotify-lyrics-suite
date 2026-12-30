@@ -33,3 +33,21 @@ jobs:
             if ($errors.Count -gt 0) { $errors | ForEach-Object { Write-Host "$file : $($_.Message)" }; $failed = $true }
           }
           if ($failed) { exit 1 }
+
+  app:
+    name: Windows app
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Build
+        run: dotnet build app -c Release
+      - name: Engine tests, on a made-up computer
+        run: dotnet run --project tests/app -c Release
+      - name: Window tests
+        run: dotnet run --project tests/app/Window -c Release -- window-pictures
+      - uses: actions/upload-artifact@v7
+        with:
+          name: SpotifyLyricsExtensions
+          path: |
+            app/bin/Release/SpotifyLyricsExtensions.exe
+            window-pictures/
